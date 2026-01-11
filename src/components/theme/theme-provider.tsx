@@ -1,25 +1,22 @@
 "use client"
-// ↑ 이 줄은 "브라우저에서 실행해주세요"라는 뜻이에요 (Client Component)
-// 다크모드는 사용자가 버튼을 클릭해야 하니까 Client Component가 필요해요
 
 import * as React from "react"
 import { ThemeProvider as NextThemesProvider } from "next-themes"
 
-// ThemeProvider 컴포넌트의 속성(Props) 타입 정의
-// React.ComponentProps는 기존 컴포넌트의 속성을 그대로 가져와요
-type ThemeProviderProps = React.ComponentProps<typeof NextThemesProvider>
-
 /**
- * ThemeProvider 컴포넌트
+ * ThemeProvider - 다크모드 관리 컴포넌트
  *
- * 역할: 전체 앱을 감싸서 어디서든 다크모드를 사용할 수 있게 해줘요
- * 비유: 집 전체에 전기를 공급하는 배전판 같은 역할
+ * 역할: 앱 전체에 테마(라이트/다크) 상태를 제공
+ * 비유: 전체 건물의 조명 스위치 시스템
  *
- * 사용 방법:
- * <ThemeProvider>
- *   <앱의 내용들...>
- * </ThemeProvider>
+ * next-themes 라이브러리:
+ * - 테마 상태를 localStorage에 자동 저장
+ * - 페이지 로드 시 깜빡임 방지
+ * - attribute="class"로 dark 클래스 자동 토글
  */
-export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
+export function ThemeProvider({
+  children,
+  ...props
+}: React.ComponentProps<typeof NextThemesProvider>) {
   return <NextThemesProvider {...props}>{children}</NextThemesProvider>
 }
