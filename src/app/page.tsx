@@ -1,65 +1,109 @@
-import Image from "next/image";
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { LayoutDashboard, Palette, Code, Zap } from "lucide-react"
 
+/**
+ * Home (랜딩 페이지)
+ *
+ * 역할: 사용자가 처음 보는 화면
+ * 비유: 가게의 입구 간판 같은 역할
+ *
+ * 구성:
+ * - 프로젝트 소개
+ * - 주요 기능 설명
+ * - 대시보드로 가는 버튼
+ */
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-background">
+      {/* 히어로 섹션 (메인 영역) */}
+      <div className="container mx-auto px-4 py-16">
+        <div className="flex flex-col items-center text-center gap-8 max-w-3xl mx-auto">
+          {/* 메인 제목 */}
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
+            Next.js 대시보드 스타터킷
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          {/* 부제목 */}
+          <p className="text-xl text-muted-foreground max-w-2xl">
+            빠르게 시작하는 모던 웹 대시보드 템플릿
+            <br />
+            Next.js 16 + TypeScript + Tailwind CSS + shadcn/ui
+          </p>
+
+          {/* 대시보드로 가기 버튼 */}
+          <Link href="/dashboard">
+            <Button size="lg" className="text-lg px-8 py-6">
+              대시보드 보기
+            </Button>
+          </Link>
+        </div>
+
+        {/* 주요 기능 카드 */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-20">
+          {/* 기능 1: 대시보드 레이아웃 */}
+          <Card>
+            <CardHeader>
+              <LayoutDashboard className="h-10 w-10 mb-2 text-primary" />
+              <CardTitle>대시보드 레이아웃</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <CardDescription>
+                사이드바 + 헤더 구조의 전문적인 대시보드 레이아웃
+              </CardDescription>
+            </CardContent>
+          </Card>
+
+          {/* 기능 2: 다크모드 */}
+          <Card>
+            <CardHeader>
+              <Palette className="h-10 w-10 mb-2 text-primary" />
+              <CardTitle>다크모드 지원</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <CardDescription>
+                밝은 모드 / 어두운 모드 / 시스템 설정 자동 감지
+              </CardDescription>
+            </CardContent>
+          </Card>
+
+          {/* 기능 3: 타입 안전성 */}
+          <Card>
+            <CardHeader>
+              <Code className="h-10 w-10 mb-2 text-primary" />
+              <CardTitle>타입 안전성</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <CardDescription>
+                TypeScript + Zod로 안전한 데이터 검증
+              </CardDescription>
+            </CardContent>
+          </Card>
+
+          {/* 기능 4: 빠른 시작 */}
+          <Card>
+            <CardHeader>
+              <Zap className="h-10 w-10 mb-2 text-primary" />
+              <CardTitle>빠른 시작</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <CardDescription>
+                즉시 사용 가능한 컴포넌트와 예제 포함
+              </CardDescription>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* 하단 안내 */}
+        <div className="mt-20 text-center text-muted-foreground">
+          <p>
+            이 스타터킷은 빠른 웹 개발을 위해 만들어졌습니다.
+            <br />
+            원하는 대로 수정하고 확장해서 사용하세요!
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </div>
     </div>
-  );
+  )
 }
